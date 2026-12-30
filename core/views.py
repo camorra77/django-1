@@ -1,8 +1,9 @@
 from multiprocessing import context
 
 from django.http import HttpResponse
-from django.http.response import HttpResponseNotFound
+from django.http.response import HttpResponseNotFound, HttpResponseNotAllowed
 from django.shortcuts import render
+from .models import Product
 
 products = {
         "Macbook Air 2025": {
@@ -26,26 +27,3 @@ products = {
             "description": "This is ipad air 2025"
         }
     }
-def home(request):
-    context = {
-        "product": products
-    }
-    return render(request, 'index.html',context)
-
-def about(request):
-    return HttpResponse("An error happened while serving this page",status=500)
-
-def product(request,name):
-
-    product = products.get(name)
-    if not product:
-        return HttpResponseNotFound(f"There isn't {name} in products")
-
-    context = {
-        "product_info": product,
-    }
-
-    return render(request,'product.html',context)
-
-def user(request,userid):
-    return HttpResponse(f"This is user {userid}")
