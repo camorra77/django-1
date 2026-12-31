@@ -12,9 +12,11 @@
 
     {% for product in products %}
         <div>
-        <p>{{ product.title }}</p>
-        <small>{{ product.description }}</small>
-        <p>${{ product.price }}</p>
+            <p>{{ product.title }}</p>
+            <small>{{ product.description }}</small>
+            <p>${{ product.discounted_price | default:product.price }}</p>
+            <img src="{{ product.image.url }}" width="250"/>
+            <a href="{% url 'product_page' name=product.title %}">Pogledaj Proizvod</a>
         </div>
     {% endfor %}
 
